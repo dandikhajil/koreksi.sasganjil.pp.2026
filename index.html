@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koreksi & Penskoran SAS Pendidikan Pancasila - SD Negeri Bintoro 03 Jember</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        /* Pengaturan khusus saat mencetak (Print) */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 10pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-shadow-none {
+                box-shadow: none !important;
+                border: none !important;
+            }
+            table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+            }
+            th, td {
+                border: 1px solid #334155 !important;
+                padding: 5px 7px !important;
+                color: #000000 !important;
+            }
+            th {
+                background-color: #f1f5f9 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .badge-print {
+                border: none !important;
+                background: transparent !important;
+                color: #000000 !important;
+                padding: 0 !important;
+                font-weight: 700 !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Notifikasi Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm font-medium border border-slate-700">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+            <span id="toast-message">Data berhasil disimpan</span>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Kustom (Pengganti confirm()) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center gap-3 text-rose-600 mb-3">
+                <div class="p-2.5 bg-rose-50 rounded-xl">
+                    <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                </div>
+                <h3 id="confirm-title" class="text-lg font-bold text-slate-900">Konfirmasi Tindakan</h3>
+            </div>
+            <p id="confirm-desc" class="text-sm text-slate-600 mb-6 leading-relaxed">Apakah Anda yakin ingin melanjutkan?</p>
+            <div class="flex justify-end gap-3">
+                <button id="confirm-cancel" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">Batal</button>
+                <button id="confirm-ok" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 shadow-sm transition cursor-pointer">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Utama (Tema Navy Pendidikan) -->
+    <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white shadow-lg no-print border-b border-blue-800/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div class="p-3 bg-blue-500/20 backdrop-blur-sm rounded-2xl border border-blue-400/30 shrink-0">
+                        <i data-lucide="clipboard-check" class="w-8 h-8 text-amber-400"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 rounded-full">SD Negeri Bintoro 03 Jember</span>
+                            <span class="px-2.5 py-0.5 text-xs font-medium bg-blue-900/70 text-blue-100 rounded-full border border-blue-700/60">Kelas III (Tiga) • TP 2026/2027</span>
+                        </div>
+                        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-white">Koreksi & Penskoran SAS Pendidikan Pancasila</h1>
+                        <p class="text-xs sm:text-sm text-blue-200 mt-0.5">Koreksi Lembar Jawaban per Siswa (Romawi I, II, III) • Rekap Otomatis 22 Murid</p>
+                    </div>
+                </div>
+
+                <!-- Kontrol Pengaturan Bobot & Cetak -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <div class="flex items-center gap-2 bg-slate-800/90 border border-slate-700 px-3 py-2 rounded-xl">
+                        <label for="scoring-mode-select" class="text-xs font-semibold text-slate-300">Sistem Skor:</label>
+                        <select id="scoring-mode-select" onchange="changeScoringMode(this.value)"
+                            class="bg-slate-900 text-amber-300 text-xs font-bold rounded-lg px-2 py-1 border border-slate-700 outline-none cursor-pointer">
+                            <option value="weighted">Terbobot (PG×1, Isian×2, Uraian×3 = 60)</option>
+                            <option value="equal">Bobot Rata (40 Soal × 1 = 40)</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 px-3 py-2 rounded-xl">
+                        <label for="kkm-input" class="text-xs font-semibold text-slate-300">KKM:</label>
+                        <input type="number" id="kkm-input" min="1" max="100" value="75" onchange="changeKkm(this.value)"
+                            class="w-12 bg-slate-900 text-white text-xs font-extrabold text-center rounded-lg py-1 border border-slate-700 outline-none">
+                    </div>
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm transition cursor-pointer">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>Cetak Rekap</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Kop Surat Khusus Saat Cetak (Print Only) -->
+    <div class="hidden print-only mb-5 text-center border-b-2 border-black pb-3">
+        <h2 class="text-base font-bold uppercase">PEMERINTAH KABUPATEN JEMBER</h2>
+        <h1 class="text-lg font-extrabold uppercase">SD NEGERI BINTORO 03 JEMBER</h1>
+        <p class="text-xs">Kelurahan Bintoro Kecamatan Patrang Kabupaten Jember</p>
+        <div class="mt-2 pt-2 border-t border-black">
+            <h3 class="text-sm font-bold uppercase">DAFTAR NILAI SUMATIF AKHIR SEMESTER (SAS)</h3>
+            <p class="text-xs font-semibold">Mata Pelajaran: Pendidikan Pancasila | Kelas: III (Tiga) | Tahun Pelajaran: 2026/2027</p>
+        </div>
+    </div>
+
+    <!-- Konten Utama -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 1: FORM KOREKSI LEMBAR JAWABAN PER SISWA                       -->
+        <!-- ===================================================================== -->
+        <section id="correction-workspace" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden no-print">
+            
+            <!-- Navigasi Murid Aktif (Sticky Top Bar) -->
+            <div class="bg-slate-50 border-b border-slate-200 p-4 sm:p-5">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                    
+                    <!-- Info Murid Sedang Dikoreksi -->
+                    <div class="flex items-center gap-3.5">
+                        <div id="active-student-number" class="w-12 h-12 rounded-2xl bg-blue-900 text-white font-black text-lg flex items-center justify-center shrink-0 shadow-sm">
+                            1
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <span id="progress-counter-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900">
+                                    Murid ke-1 dari 22
+                                </span>
+                                <span id="active-student-status-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                                    Belum Dikoreksi
+                                </span>
+                                <span id="overall-graded-badge" class="text-xs font-medium text-slate-500">
+                                    (0/22 murid selesai)
+                                </span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <select id="student-selector" onchange="selectStudentByIndex(Number(this.value))"
+                                    class="text-base sm:text-lg font-extrabold text-slate-900 bg-white border-2 border-slate-300 hover:border-blue-600 focus:border-blue-700 rounded-xl px-3 py-1.5 outline-none cursor-pointer transition">
+                                    <!-- Diisi via JS -->
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Navigasi Sebelumnya & Simpan Lanjut -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button type="button" id="btn-prev-student" onclick="navigateStudent(-1)"
+                            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            <span>Sebelumnya</span>
+                        </button>
+
+                        <button type="button" onclick="resetCurrentStudentSheet()"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-sm transition cursor-pointer" title="Kosongkan isian lembar murid ini">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span class="hidden sm:inline">Reset Lembar</span>
+                        </button>
+
+                        <button type="button" onclick="saveAndNextStudent()"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm shadow-md transition cursor-pointer">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+                            <span id="btn-save-next-label">Simpan & Lanjut ke Murid Berikutnya</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Isi Form Koreksi: Romawi I, Romawi II, Romawi III -->
+            <div class="p-4 sm:p-6 space-y-8">
+
+                <!-- ========================================================= -->
+                <!-- ROMAWI I: PILIHAN GANDA (25 SOAL)                         -->
+                <!-- ========================================================= -->
+                <div class="space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-3 border-b-2 border-blue-900/15">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 bg-blue-900 text-white text-xs font-extrabold rounded-lg">ROMAWI I</span>
+                                <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Pilihan Ganda (Nomor 1 s.d. 25)</h2>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">Pilih huruf jawaban siswa (A/B/C/D) atau ketik beruntun pada kotak input cepat. Sistem otomatis mengoreksi benar & salah.</p>
+                        </div>
+
+                        <!-- Ringkasan Live Romawi I -->
+                        <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-2 rounded-xl border border-slate-200">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+                                ✓ Benar: <span id="r1-correct-count">0</span>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">
+                                ✗ Salah: <span id="r1-wrong-count">0</span>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold">
+                                Kosong: <span id="r1-empty-count">25</span>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-900 text-white text-xs font-extrabold">
+                                Skor Rom. I: <span id="r1-score-count">0</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Kotak Input Cepat 25 Huruf Beruntun -->
+                    <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center gap-3">
+                        <div class="flex items-center gap-2 shrink-0">
+                            <i data-lucide="keyboard" class="w-5 h-5 text-blue-800"></i>
+                            <label for="r1-fast-string" class="text-xs font-extrabold text-blue-950 uppercase tracking-wide">Input Cepat Ketik 25 Huruf:</label>
+                        </div>
+                        <div class="flex-1 flex items-center gap-2">
+                            <input type="text" id="r1-fast-string" maxlength="25" oninput="handleFastStringInput(this.value)"
+                                placeholder="Ketik beruntun 25 huruf (contoh: BCAAC...)"
+                                class="w-full px-3.5 py-2 rounded-xl border-2 border-blue-300 bg-white focus:border-blue-700 text-sm font-mono font-extrabold tracking-widest uppercase text-slate-900 outline-none">
+                            <span id="r1-fast-counter" class="text-xs font-bold text-blue-900 whitespace-nowrap bg-white px-2.5 py-2 rounded-xl border border-blue-200">0/25</span>
+                        </div>
+                    </div>
+
+                    <!-- Info Pilihan Ganda Kompleks -->
+                    <div class="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2 flex items-center gap-2">
+                        <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                        <span><b>Catatan Soal No. 23, 24, 25 (Pilihan Ganda Kompleks):</b> Murid dapat memilih lebih dari 1 huruf (klik tombol huruf lagi untuk membatalkan), atau jika murid menjawab salah satu/kombinasi huruf kunci tetap dianggap <b>Benar</b>.</span>
+                    </div>
+
+                    <!-- Grid 25 Nomor Pilihan Ganda -->
+                    <div id="romawi1-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+                        <!-- Dirender oleh JavaScript -->
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- ROMAWI II: ISIAN SINGKAT (10 SOAL)                        -->
+                <!-- ========================================================= -->
+                <div class="space-y-4 pt-2">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-3 border-b-2 border-blue-900/15">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 bg-blue-900 text-white text-xs font-extrabold rounded-lg">ROMAWI II</span>
+                                <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Isian Singkat (Nomor 1 s.d. 10)</h2>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">Cocokkan jawaban di lembar murid dengan kunci jawaban di bawah, lalu klik tombol <b class="text-emerald-700">✓ (Benar)</b> atau <b class="text-rose-700">✗ (Salah)</b>.</p>
+                        </div>
+
+                        <!-- Ringkasan Live Romawi II -->
+                        <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-2 rounded-xl border border-slate-200">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+                                ✓ Benar: <span id="r2-correct-count">0</span>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">
+                                ✗ Salah: <span id="r2-wrong-count">0</span>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-900 text-white text-xs font-extrabold">
+                                Skor Rom. II: <span id="r2-score-count">0</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Daftar 10 Soal Isian Singkat -->
+                    <div id="romawi2-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                        <!-- Dirender oleh JavaScript -->
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- ROMAWI III: URAIAN (5 SOAL)                               -->
+                <!-- ========================================================= -->
+                <div class="space-y-4 pt-2">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-3 border-b-2 border-blue-900/15">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 bg-blue-900 text-white text-xs font-extrabold rounded-lg">ROMAWI III</span>
+                                <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Uraian (Nomor 1 s.d. 5)</h2>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">Periksa uraian murid berdasarkan kunci jawaban di bawah, lalu klik tombol <b class="text-emerald-700">✓ (Benar)</b> atau <b class="text-rose-700">✗ (Salah)</b>.</p>
+                        </div>
+
+                        <!-- Ringkasan Live Romawi III -->
+                        <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-2 rounded-xl border border-slate-200">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+                                ✓ Benar: <span id="r3-correct-count">0</span>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">
+                                ✗ Salah: <span id="r3-wrong-count">0</span>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-900 text-white text-xs font-extrabold">
+                                Skor Rom. III: <span id="r3-score-count">0</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Daftar 5 Soal Uraian -->
+                    <div id="romawi3-list" class="space-y-3.5">
+                        <!-- Dirender oleh JavaScript -->
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- KARTU REKAP SKOR MURID AKTIF & TOMBOL SIMPAN              -->
+                <!-- ========================================================= -->
+                <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-lg border border-blue-800">
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Hasil Penskoran Murid Ini</span>
+                                <span class="text-xs text-blue-300">•</span>
+                                <span id="summary-student-name" class="text-sm font-extrabold text-white">1. Ahmad Fathur Al Hasby</span>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                                <div class="bg-white/10 rounded-xl px-3.5 py-2.5 border border-white/10">
+                                    <span class="block text-[11px] text-blue-200">Romawi I (25)</span>
+                                    <span id="sum-r1" class="text-sm font-extrabold text-white">0 B / 25 S</span>
+                                </div>
+                                <div class="bg-white/10 rounded-xl px-3.5 py-2.5 border border-white/10">
+                                    <span class="block text-[11px] text-blue-200">Romawi II (10)</span>
+                                    <span id="sum-r2" class="text-sm font-extrabold text-white">0 B / 10 S</span>
+                                </div>
+                                <div class="bg-white/10 rounded-xl px-3.5 py-2.5 border border-white/10">
+                                    <span class="block text-[11px] text-blue-200">Romawi III (5)</span>
+                                    <span id="sum-r3" class="text-sm font-extrabold text-white">0 B / 5 S</span>
+                                </div>
+                                <div class="bg-white/10 rounded-xl px-3.5 py-2.5 border border-white/10">
+                                    <span class="block text-[11px] text-blue-200">Total (40 Soal)</span>
+                                    <span id="sum-total-bw" class="text-sm font-extrabold text-emerald-300">0 B / 40 S</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap sm:flex-nowrap items-center gap-4 bg-white/10 p-4 rounded-2xl border border-white/15">
+                            <div class="text-center px-2">
+                                <span class="block text-[11px] font-semibold text-blue-200 uppercase">Total Skor</span>
+                                <span id="sum-raw-score" class="text-2xl font-black text-white">0</span>
+                                <span id="sum-max-score" class="text-xs text-blue-300">/ 60</span>
+                            </div>
+                            <div class="h-10 w-px bg-white/20"></div>
+                            <div class="text-center px-2">
+                                <span class="block text-[11px] font-semibold text-amber-300 uppercase">Nilai Akhir</span>
+                                <span id="sum-final-grade" class="text-3xl font-black text-amber-400">0</span>
+                            </div>
+                            <div class="h-10 w-px bg-white/20"></div>
+                            <div class="text-center px-2">
+                                <span class="block text-[11px] font-semibold text-blue-200 uppercase">Status</span>
+                                <span id="sum-status-text" class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-500/20 text-rose-200 border border-rose-400/30">
+                                    Belum Tuntas
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-white/15 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                        <p class="text-xs text-blue-200">
+                            Klik tombol di samping untuk menyimpan hasil koreksi ke tabel rekap kelas dan otomatis berpindah ke murid berikutnya.
+                        </p>
+                        <button type="button" onclick="saveAndNextStudent()"
+                            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg transition cursor-pointer shrink-0">
+                            <i data-lucide="save" class="w-4 h-4"></i>
+                            <span id="bottom-save-next-label">Simpan & Lanjut ke Murid Berikutnya</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 2: SOROTAN NILAI TERTINGGI & TABEL REKAP SELURUH MURID (22)   -->
+        <!-- ===================================================================== -->
+        <section id="recap-section" class="space-y-4">
+
+            <!-- Banner Sorotan Nilai Paling Tinggi (Top Score) -->
+            <div id="top-score-banner" class="bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-100/80 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="p-3.5 bg-amber-400 text-slate-950 rounded-2xl shadow-sm shrink-0">
+                        <i data-lucide="trophy" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-200/80 px-2.5 py-0.5 rounded-full">
+                                Peraih Skor / Nilai Paling Tinggi
+                            </span>
+                        </div>
+                        <h3 id="top-scorer-names" class="text-base sm:text-lg font-black text-slate-900 mt-1">
+                            Belum ada murid yang dikoreksi
+                        </h3>
+                        <p id="top-scorer-detail" class="text-xs text-slate-600 mt-0.5">
+                            Mulai koreksi lembar jawaban murid pada form di atas untuk melihat peringkat nilai tertinggi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Statistik Singkat Kelas -->
+                <div class="grid grid-cols-3 gap-2.5 shrink-0 no-print">
+                    <div class="bg-white/90 border border-amber-200 rounded-xl px-3.5 py-2 text-center">
+                        <span class="block text-[11px] font-semibold text-slate-500">Sudah Dinilai</span>
+                        <span id="stat-graded-count" class="text-base font-extrabold text-blue-900">0 / 22</span>
+                    </div>
+                    <div class="bg-white/90 border border-amber-200 rounded-xl px-3.5 py-2 text-center">
+                        <span class="block text-[11px] font-semibold text-slate-500">Rata-Rata</span>
+                        <span id="stat-class-avg" class="text-base font-extrabold text-slate-900">0.0</span>
+                    </div>
+                    <div class="bg-white/90 border border-amber-200 rounded-xl px-3.5 py-2 text-center">
+                        <span class="block text-[11px] font-semibold text-slate-500">Tuntas KKM</span>
+                        <span id="stat-passed-count" class="text-base font-extrabold text-emerald-700">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabel Rekap Nilai Seluruh Murid Kelas 3 -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm print-shadow-none overflow-hidden">
+                <!-- Toolbar Tabel -->
+                <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 no-print">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-slate-900">Tabel Rekap Skor Nilai Seluruh Murid Kelas III (22 Murid)</h2>
+                        <p class="text-xs text-slate-500">Rekap otomatis hasil koreksi Romawi I, II, III, total benar/salah, skor akhir, serta peringkat kelas.</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <!-- Tombol Urutkan -->
+                        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+                            <button type="button" id="sort-absen-btn" onclick="setTableSort('absen')"
+                                class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-blue-900 shadow-sm cursor-pointer">
+                                Urut Absen (1–22)
+                            </button>
+                            <button type="button" id="sort-rank-btn" onclick="setTableSort('rank')"
+                                class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900 cursor-pointer">
+                                Urut Nilai Tertinggi
+                            </button>
+                        </div>
+
+                        <!-- Export CSV -->
+                        <button type="button" onclick="exportToCSV()"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm transition cursor-pointer">
+                            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                            <span>Unduh Excel (.csv)</span>
+                        </button>
+
+                        <!-- Reset Semua Data -->
+                        <button type="button" onclick="confirmResetAll()"
+                            class="inline-flex items-center gap-1.5 px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold text-xs sm:text-sm rounded-xl transition cursor-pointer" title="Hapus semua data koreksi">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            <span class="hidden sm:inline">Reset Semua</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabel Responsif -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                                <th class="py-3.5 px-3 text-center w-12">No</th>
+                                <th class="py-3.5 px-4 min-w-[200px]">Nama Murid</th>
+                                <th class="py-3.5 px-2.5 text-center">Rom. I<br><span class="font-normal text-slate-500">(25 Soal)</span></th>
+                                <th class="py-3.5 px-2.5 text-center">Rom. II<br><span class="font-normal text-slate-500">(10 Soal)</span></th>
+                                <th class="py-3.5 px-2.5 text-center">Rom. III<br><span class="font-normal text-slate-500">(5 Soal)</span></th>
+                                <th class="py-3.5 px-2.5 text-center">Total<br>Benar</th>
+                                <th class="py-3.5 px-2.5 text-center">Total<br>Salah</th>
+                                <th class="py-3.5 px-2.5 text-center">Skor</th>
+                                <th class="py-3.5 px-3 text-center">Nilai<br>Akhir</th>
+                                <th class="py-3.5 px-2.5 text-center">Peringkat</th>
+                                <th class="py-3.5 px-3 text-center">Status</th>
+                                <th class="py-3.5 px-3 text-center no-print">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recap-table-body" class="divide-y divide-slate-200 text-sm">
+                            <!-- Diisi via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Area Tanda Tangan Khusus Saat Cetak (Print Only) -->
+        <div class="hidden print-only mt-8 pt-4">
+            <div class="flex justify-between text-xs px-8">
+                <div class="text-center">
+                    <p>Mengetahui,</p>
+                    <p class="font-bold">Kepala SD Negeri Bintoro 03 Jember</p>
+                    <div class="h-16"></div>
+                    <p class="font-bold underline">....................................................</p>
+                    <p>NIP. ...........................................</p>
+                </div>
+                <div class="text-center">
+                    <p>Jember, .............................. 2026</p>
+                    <p class="font-bold">Guru Kelas III</p>
+                    <div class="h-16"></div>
+                    <p class="font-bold underline">....................................................</p>
+                    <p>NIP. ...........................................</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-500 no-print">
+        Aplikasi Koreksi & Penskoran Otomatis SAS Pendidikan Pancasila • SD Negeri Bintoro 03 Jember
+    </footer>
+
+    <script>
+        // =========================================================================
+        // DATA MASTER: KUNCI JAWABAN & DAFTAR 22 MURID
+        // =========================================================================
+        const STORAGE_KEY = 'sas_pp_sdn_bintoro_03_jember_v2';
+
+        const STUDENT_NAMES = [
+            "Ahmad Fathur Al Hasby",
+            "Ahmad Rizal",
+            "Aisyatur Rodiah",
+            "Aldo Agustian",
+            "Arganta Dzaka Pratista",
+            "Azam Ma'ruf Ihzan",
+            "Hikmatus Sholihah",
+            "Muhammad Abdul Hannan",
+            "Muhammad Agil Firmanzah",
+            "Muhammad Dafa",
+            "Muhammad Fildan Fauzi",
+            "Muhammad Muzammil",
+            "Muhammad Zaini",
+            "Na Tura",
+            "Nabila Ninatus Anggraini",
+            "Nur Risma Oktavia Kurniawati",
+            "Rendi Aditya",
+            "Sholehati Liana Putri",
+            "Siti Aisyah",
+            "Siti Kasniyatus Ningsih",
+            "Muhammad Aidan",
+            "Fadli"
+        ];
+
+        // Kunci Jawaban Romawi I (No. 1-22 Tunggal, No. 23-25 Pilihan Ganda Kompleks)
+        const ROMAWI_1_KEYS = [
+            { no: 1, key: ['B'], complex: false },
+            { no: 2, key: ['C'], complex: false },
+            { no: 3, key: ['A'], complex: false },
+            { no: 4, key: ['A'], complex: false },
+            { no: 5, key: ['C'], complex: false },
+            { no: 6, key: ['C'], complex: false },
+            { no: 7, key: ['A'], complex: false },
+            { no: 8, key: ['B'], complex: false },
+            { no: 9, key: ['C'], complex: false },
+            { no: 10, key: ['C'], complex: false },
+            { no: 11, key: ['B'], complex: false },
+            { no: 12, key: ['C'], complex: false },
+            { no: 13, key: ['C'], complex: false },
+            { no: 14, key: ['B'], complex: false },
+            { no: 15, key: ['C'], complex: false },
+            { no: 16, key: ['B'], complex: false },
+            { no: 17, key: ['B'], complex: false },
+            { no: 18, key: ['C'], complex: false },
+            { no: 19, key: ['B'], complex: false },
+            { no: 20, key: ['B'], complex: false },
+            { no: 21, key: ['C'], complex: false },
+            { no: 22, key: ['B'], complex: false },
+            { no: 23, key: ['A', 'B'], complex: true },
+            { no: 24, key: ['A', 'B', 'D'], complex: true },
+            { no: 25, key: ['B', 'C'], complex: true }
+        ];
+
+        // Soal & Kunci Jawaban Romawi II (Isian Singkat 1-10)
+        const ROMAWI_2_DATA = [
+            {
+                no: 1,
+                question: "Menghormati orang berbeda agama yang sedang beribadah termasuk perbuatan ...",
+                answer: "Toleransi (atau terpuji / saling menghormati)"
+            },
+            {
+                no: 2,
+                question: "Sesama teman kita tidak boleh saling ...",
+                answer: "Mengejek (atau bertengkar / bermusuhan)"
+            },
+            {
+                no: 3,
+                question: "Tania di jalan bertemu dengan teman barunya yang bernama Doni. Sikap Tania sebaiknya adalah ...",
+                answer: "Menyapa (atau tersenyum dan memberi salam)"
+            },
+            {
+                no: 4,
+                question: "RT merupakan sebutan untuk sekumpulan warga yang tinggalnya saling ...",
+                answer: "Berdekatan (atau bertetangga)"
+            },
+            {
+                no: 5,
+                question: "Suku Dayak berasal dari pulau ...",
+                answer: "Kalimantan"
+            },
+            {
+                no: 6,
+                question: "Kita sebagai manusia tidak dapat hidup sendiri tanpa bantuan orang lain. Oleh karena itu, manusia disebut ...",
+                answer: "Makhluk sosial"
+            },
+            {
+                no: 7,
+                question: "Agar kehidupan di masyarakat berjalan dengan baik dan tertib, maka di masyarakat harus ada ...",
+                answer: "Aturan (atau tata tertib / norma)"
+            },
+            {
+                no: 8,
+                question: "Didampingi orang tua saat belajar merupakan ... seorang anak.",
+                answer: "Hak"
+            },
+            {
+                no: 9,
+                question: "Sebelum menuntut hak yang kita miliki, sebelumnya kita harus melaksanakan ...",
+                answer: "Kewajiban"
+            },
+            {
+                no: 10,
+                question: "Tidak mematuhi peraturan di jalan bisa membahayakan ...",
+                answer: "Diri sendiri dan orang lain (atau pengguna jalan lain)"
+            }
+        ];
+
+        // Soal & Kunci Jawaban Romawi III (Uraian 1-5)
+        const ROMAWI_3_DATA = [
+            {
+                no: 1,
+                question: "Jelaskan tentang RT dan RW!",
+                answer: "RT (Rukun Tetangga) adalah lembaga kemasyarakatan yang terdiri atas beberapa keluarga (KK) yang bertempat tinggal saling berdekatan. RW (Rukun Warga) adalah lembaga kemasyarakatan yang merupakan gabungan dari beberapa RT dalam satu wilayah kelurahan/desa."
+            },
+            {
+                no: 2,
+                question: "Suku-suku apa saja yang ada di pulau Jawa? Sebutkan!",
+                answer: "Suku Jawa, Suku Sunda, Suku Betawi, Suku Madura, Suku Osing, Suku Tengger, dan Suku Badui."
+            },
+            {
+                no: 3,
+                question: "Jelaskan apa yang dimaksud dengan hak dan kewajiban!",
+                answer: "Hak adalah segala sesuatu yang mutlak menjadi milik kita atau yang harus kita terima/dapatkan. Kewajiban adalah segala sesuatu yang harus kita lakukan dengan penuh rasa tanggung jawab."
+            },
+            {
+                no: 4,
+                question: "Aturan apa saja yang wajib ditaati ketika di sekolah? Sebutkan!",
+                answer: "Datang ke sekolah tepat waktu, memakai seragam sesuai jadwal dengan rapi, melaksanakan piket kelas, menghormati guru dan menyayangi teman, mengikuti upacara bendera dengan tertib."
+            },
+            {
+                no: 5,
+                question: "Seorang anak mempunyai hak dan kewajiban ketika di rumah. Sebutkan kewajibanmu di rumah!",
+                answer: "Menghormati dan mematuhi nasihat orang tua, membantu pekerjaan orang tua di rumah (menyapu/merapikan tempat tidur), belajar dengan rajin, menjaga kebersihan rumah, menyayangi kakak/adik."
+            }
+        ];
+
+        // =========================================================================
+        // STATE APLIKASI
+        // =========================================================================
+        let appState = {
+            currentIndex: 0,
+            scoringMode: 'weighted', // 'weighted' (max 60) atau 'equal' (max 40)
+            kkm: 75,
+            tableSort: 'absen', // 'absen' atau 'rank'
+            students: []
+        };
+
+        function createDefaultStudent(name, index) {
+            return {
+                id: index + 1,
+                name: name,
+                graded: false,
+                r1: Array.from({ length: 25 }, () => []), // array huruf pilihan per nomor
+                r2: Array(10).fill(null), // true = benar, false = salah, null = belum dinilai
+                r3: Array(5).fill(null)   // true = benar, false = salah, null = belum dinilai
+            };
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.students) && parsed.students.length === STUDENT_NAMES.length) {
+                        appState = {
+                            ...appState,
+                            ...parsed
+                        };
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.error("Gagal memuat data dari penyimpanan lokal:", e);
+            }
+            appState.students = STUDENT_NAMES.map((name, idx) => createDefaultStudent(name, idx));
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error("Gagal menyimpan data:", e);
+            }
+        }
+
+        // =========================================================================
+        // LOGIKA KOREKSI & PENSKORAN
+        // =========================================================================
+        function isR1QuestionCorrect(qIndex, selectedArr) {
+            if (!Array.isArray(selectedArr) || selectedArr.length === 0) return null; // kosong
+            const item = ROMAWI_1_KEYS[qIndex];
+            if (!item.complex) {
+                return selectedArr[0] === item.key[0];
+            } else {
+                // Pilihan ganda kompleks: semua pilihan siswa harus ada di kunci (tidak memilih pengecoh)
+                return selectedArr.every(ans => item.key.includes(ans));
+            }
+        }
+
+        function evaluateStudent(student) {
+            let r1Correct = 0;
+            let r1Wrong = 0;
+            let r1Empty = 0;
+
+            student.r1.forEach((sel, idx) => {
+                const res = isR1QuestionCorrect(idx, sel);
+                if (res === null) {
+                    r1Empty++;
+                } else if (res === true) {
+                    r1Correct++;
+                } else {
+                    r1Wrong++;
+                }
+            });
+
+            let r2Correct = 0;
+            let r2Wrong = 0;
+            student.r2.forEach(val => {
+                if (val === true) r2Correct++;
+                else if (val === false) r2Wrong++;
+            });
+
+            let r3Correct = 0;
+            let r3Wrong = 0;
+            student.r3.forEach(val => {
+                if (val === true) r3Correct++;
+                else if (val === false) r3Wrong++;
+            });
+
+            const totalCorrect = r1Correct + r2Correct + r3Correct;
+            const totalWrong = 40 - totalCorrect;
+
+            let rawScore = 0;
+            let maxScore = 60;
+            if (appState.scoringMode === 'weighted') {
+                // PG x 1, Isian x 2, Uraian x 3 = 25 + 20 + 15 = 60
+                rawScore = (r1Correct * 1) + (r2Correct * 2) + (r3Correct * 3);
+                maxScore = 60;
+            } else {
+                // Bobot rata 40 soal
+                rawScore = totalCorrect;
+                maxScore = 40;
+            }
+
+            const finalGrade = Math.round((rawScore / maxScore) * 100);
+            const passed = finalGrade >= appState.kkm;
+
+            return {
+                r1Correct,
+                r1Wrong,
+                r1Empty,
+                r2Correct,
+                r2Wrong,
+                r3Correct,
+                r3Wrong,
+                totalCorrect,
+                totalWrong,
+                rawScore,
+                maxScore,
+                finalGrade,
+                passed
+            };
+        }
+
+        // =========================================================================
+        // RENDER FORM KOREKSI MURID AKTIF
+        // =========================================================================
+        function renderStudentSelector() {
+            const selector = document.getElementById('student-selector');
+            selector.innerHTML = appState.students.map((st, idx) => {
+                const ev = evaluateStudent(st);
+                const statusIcon = st.graded ? `✓ [Nilai: ${ev.finalGrade}]` : '(Belum)';
+                return `<option value="${idx}" ${idx === appState.currentIndex ? 'selected' : ''}>
+                    ${st.id}. ${st.name} — ${statusIcon}
+                </option>`;
+            }).join('');
+        }
+
+        function renderHeaderNavigation() {
+            const idx = appState.currentIndex;
+            const st = appState.students[idx];
+            const totalStudents = appState.students.length;
+            const gradedCount = appState.students.filter(s => s.graded).length;
+
+            document.getElementById('active-student-number').textContent = st.id;
+            document.getElementById('progress-counter-badge').textContent = `Murid ke-${st.id} dari ${totalStudents}`;
+            document.getElementById('overall-graded-badge').textContent = `(${gradedCount}/${totalStudents} murid selesai)`;
+
+            const statusBadge = document.getElementById('active-student-status-badge');
+            if (st.graded) {
+                statusBadge.textContent = 'Sudah Tersimpan';
+                statusBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+            } else {
+                statusBadge.textContent = 'Sedang Dikoreksi';
+                statusBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+            }
+
+            const prevBtn = document.getElementById('btn-prev-student');
+            prevBtn.disabled = idx === 0;
+
+            const isLast = idx === totalStudents - 1;
+            const nextText = isLast ? 'Simpan & Lihat Rekap Kelas' : 'Simpan & Lanjut ke Murid Berikutnya';
+            document.getElementById('btn-save-next-label').textContent = nextText;
+            document.getElementById('bottom-save-next-label').textContent = nextText;
+
+            document.getElementById('summary-student-name').textContent = `${st.id}. ${st.name}`;
+        }
+
+        function renderRomawi1() {
+            const st = appState.students[appState.currentIndex];
+            const grid = document.getElementById('romawi1-grid');
+            const options = ['A', 'B', 'C', 'D'];
+
+            // Sinkronkan kotak input cepat 25 huruf
+            const fastInput = document.getElementById('r1-fast-string');
+            const fastStr = st.r1.map(arr => arr.length > 0 ? arr[0] : '-').join('');
+            const filledCount = st.r1.filter(arr => arr.length > 0).length;
+            fastInput.value = filledCount > 0 ? fastStr.replace(/-/g, '') : '';
+            document.getElementById('r1-fast-counter').textContent = `${filledCount}/25`;
+
+            grid.innerHTML = ROMAWI_1_KEYS.map((item, idx) => {
+                const selected = st.r1[idx] || [];
+                const status = isR1QuestionCorrect(idx, selected);
+
+                let cardBorder = 'border-slate-200 bg-white';
+                let badgeHtml = `<span class="text-[11px] font-bold text-slate-400">Kosong</span>`;
+
+                if (status === true) {
+                    cardBorder = 'border-emerald-400 bg-emerald-50/50';
+                    badgeHtml = `<span class="inline-flex items-center gap-0.5 text-[11px] font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">✓ Benar</span>`;
+                } else if (status === false) {
+                    cardBorder = 'border-rose-400 bg-rose-50/50';
+                    badgeHtml = `<span class="inline-flex items-center gap-0.5 text-[11px] font-extrabold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-md">✗ Kunci: ${item.key.join('/')}</span>`;
+                }
+
+                const buttonsHtml = options.map(opt => {
+                    const isSelected = selected.includes(opt);
+                    const isKey = item.key.includes(opt);
+                    let btnClass = 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-200';
+
+                    if (isSelected && isKey) {
+                        btnClass = 'bg-emerald-600 text-white border-emerald-700 shadow-sm';
+                    } else if (isSelected && !isKey) {
+                        btnClass = 'bg-rose-600 text-white border-rose-700 shadow-sm';
+                    } else if (!isSelected && status === false && isKey) {
+                        btnClass = 'bg-emerald-50 text-emerald-800 border-emerald-400 border-dashed';
+                    }
+
+                    return `<button type="button" onclick="toggleR1Answer(${idx}, '${opt}')"
+                        class="w-8 h-8 rounded-lg border text-xs font-extrabold transition cursor-pointer ${btnClass}">
+                        ${opt}
+                    </button>`;
+                }).join('');
+
+                return `
+                    <div class="p-3 rounded-xl border-2 transition ${cardBorder}">
+                        <div class="flex items-center justify-between gap-1 mb-2.5">
+                            <span class="text-xs font-extrabold text-slate-800">
+                                No. ${item.no} ${item.complex ? '<span class="text-[10px] text-amber-700 font-bold">(PGK)</span>' : ''}
+                            </span>
+                            ${badgeHtml}
+                        </div>
+                        <div class="flex items-center justify-between gap-1">
+                            ${buttonsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderRomawi2() {
+            const st = appState.students[appState.currentIndex];
+            const list = document.getElementById('romawi2-list');
+
+            list.innerHTML = ROMAWI_2_DATA.map((item, idx) => {
+                const val = st.r2[idx];
+                let cardStyle = 'border-slate-200 bg-white';
+                if (val === true) cardStyle = 'border-emerald-400 bg-emerald-50/40';
+                else if (val === false) cardStyle = 'border-rose-400 bg-rose-50/40';
+
+                const btnTrueStyle = val === true
+                    ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm ring-2 ring-emerald-200'
+                    : 'bg-white text-emerald-700 border-emerald-300 hover:bg-emerald-50';
+
+                const btnFalseStyle = val === false
+                    ? 'bg-rose-600 text-white border-rose-700 shadow-sm ring-2 ring-rose-200'
+                    : 'bg-white text-rose-700 border-rose-300 hover:bg-rose-50';
+
+                return `
+                    <div class="p-4 rounded-xl border-2 transition flex flex-col justify-between gap-3 ${cardStyle}">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <span class="px-2 py-0.5 rounded-md bg-slate-800 text-white text-xs font-extrabold">No. ${item.no}</span>
+                                <span class="text-[11px] font-bold ${val === true ? 'text-emerald-700' : val === false ? 'text-rose-700' : 'text-slate-400'}">
+                                    ${val === true ? 'Dinilai: BENAR ✓' : val === false ? 'Dinilai: SALAH ✗' : 'Belum Dinilai'}
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${item.question}</p>
+                            <div class="mt-2.5 p-2.5 rounded-lg bg-blue-50/80 border border-blue-200">
+                                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-blue-800">Kunci Jawaban Benar:</span>
+                                <span class="text-xs sm:text-sm font-extrabold text-blue-950">${item.answer}</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 pt-1">
+                            <button type="button" onclick="setR2Status(${idx}, true)"
+                                class="flex-1 py-2 px-3 rounded-xl border font-extrabold text-xs inline-flex items-center justify-center gap-1.5 transition cursor-pointer ${btnTrueStyle}">
+                                <span>✓</span>
+                                <span>Benar</span>
+                            </button>
+                            <button type="button" onclick="setR2Status(${idx}, false)"
+                                class="flex-1 py-2 px-3 rounded-xl border font-extrabold text-xs inline-flex items-center justify-center gap-1.5 transition cursor-pointer ${btnFalseStyle}">
+                                <span>✗</span>
+                                <span>Salah</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderRomawi3() {
+            const st = appState.students[appState.currentIndex];
+            const list = document.getElementById('romawi3-list');
+
+            list.innerHTML = ROMAWI_3_DATA.map((item, idx) => {
+                const val = st.r3[idx];
+                let cardStyle = 'border-slate-200 bg-white';
+                if (val === true) cardStyle = 'border-emerald-400 bg-emerald-50/40';
+                else if (val === false) cardStyle = 'border-rose-400 bg-rose-50/40';
+
+                const btnTrueStyle = val === true
+                    ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm ring-2 ring-emerald-200'
+                    : 'bg-white text-emerald-700 border-emerald-300 hover:bg-emerald-50';
+
+                const btnFalseStyle = val === false
+                    ? 'bg-rose-600 text-white border-rose-700 shadow-sm ring-2 ring-rose-200'
+                    : 'bg-white text-rose-700 border-rose-300 hover:bg-rose-50';
+
+                return `
+                    <div class="p-4 rounded-xl border-2 transition flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 ${cardStyle}">
+                        <div class="flex-1 space-y-2">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-slate-800 text-white text-xs font-extrabold">Uraian No. ${item.no}</span>
+                                <span class="text-xs font-bold text-slate-800">${item.question}</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-blue-50/80 border border-blue-200">
+                                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-blue-800 mb-0.5">Kunci Jawaban Benar:</span>
+                                <p class="text-xs sm:text-sm font-semibold text-blue-950 leading-relaxed">${item.answer}</p>
+                            </div>
+                        </div>
+
+                        <div class="flex lg:flex-col items-center gap-2 shrink-0 lg:w-36">
+                            <button type="button" onclick="setR3Status(${idx}, true)"
+                                class="w-full py-2.5 px-4 rounded-xl border font-extrabold text-xs inline-flex items-center justify-center gap-1.5 transition cursor-pointer ${btnTrueStyle}">
+                                <span>✓</span>
+                                <span>Benar</span>
+                            </button>
+                            <button type="button" onclick="setR3Status(${idx}, false)"
+                                class="w-full py-2.5 px-4 rounded-xl border font-extrabold text-xs inline-flex items-center justify-center gap-1.5 transition cursor-pointer ${btnFalseStyle}">
+                                <span>✗</span>
+                                <span>Salah</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateLiveScoreSummary() {
+            const st = appState.students[appState.currentIndex];
+            const ev = evaluateStudent(st);
+
+            // Romawi I badges
+            document.getElementById('r1-correct-count').textContent = ev.r1Correct;
+            document.getElementById('r1-wrong-count').textContent = ev.r1Wrong;
+            document.getElementById('r1-empty-count').textContent = ev.r1Empty;
+            document.getElementById('r1-score-count').textContent = appState.scoringMode === 'weighted' ? ev.r1Correct * 1 : ev.r1Correct;
+
+            // Romawi II badges
+            document.getElementById('r2-correct-count').textContent = ev.r2Correct;
+            document.getElementById('r2-wrong-count').textContent = ev.r2Wrong;
+            document.getElementById('r2-score-count').textContent = appState.scoringMode === 'weighted' ? ev.r2Correct * 2 : ev.r2Correct;
+
+            // Romawi III badges
+            document.getElementById('r3-correct-count').textContent = ev.r3Correct;
+            document.getElementById('r3-wrong-count').textContent = ev.r3Wrong;
+            document.getElementById('r3-score-count').textContent = appState.scoringMode === 'weighted' ? ev.r3Correct * 3 : ev.r3Correct;
+
+            // Kartu Rekap Murid Aktif
+            document.getElementById('sum-r1').textContent = `${ev.r1Correct} B / ${25 - ev.r1Correct} S`;
+            document.getElementById('sum-r2').textContent = `${ev.r2Correct} B / ${10 - ev.r2Correct} S`;
+            document.getElementById('sum-r3').textContent = `${ev.r3Correct} B / ${5 - ev.r3Correct} S`;
+            document.getElementById('sum-total-bw').textContent = `${ev.totalCorrect} B / ${ev.totalWrong} S`;
+
+            document.getElementById('sum-raw-score').textContent = ev.rawScore;
+            document.getElementById('sum-max-score').textContent = `/ ${ev.maxScore}`;
+            document.getElementById('sum-final-grade').textContent = ev.finalGrade;
+
+            const statusEl = document.getElementById('sum-status-text');
+            if (ev.passed) {
+                statusEl.textContent = `Tuntas (≥ ${appState.kkm})`;
+                statusEl.className = 'inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30';
+            } else {
+                statusEl.textContent = `Belum Tuntas (< ${appState.kkm})`;
+                statusEl.className = 'inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-500/20 text-rose-200 border border-rose-400/30';
+            }
+        }
+
+        // =========================================================================
+        // INTERAKSI INPUT JAWABAN MURID
+        // =========================================================================
+        function toggleR1Answer(qIndex, option) {
+            const st = appState.students[appState.currentIndex];
+            const item = ROMAWI_1_KEYS[qIndex];
+            let current = st.r1[qIndex] || [];
+
+            if (!item.complex) {
+                // Pilihan ganda tunggal: klik lagi untuk menghapus, atau ganti huruf
+                if (current.includes(option)) {
+                    st.r1[qIndex] = [];
+                } else {
+                    st.r1[qIndex] = [option];
+                }
+            } else {
+                // Pilihan ganda kompleks (No. 23-25): toggle multi pilihan
+                if (current.includes(option)) {
+                    st.r1[qIndex] = current.filter(x => x !== option);
+                } else {
+                    st.r1[qIndex] = [...current, option].sort();
+                }
+            }
+
+            saveState();
+            renderRomawi1();
+            updateLiveScoreSummary();
+            renderRecapTableAndTopScore();
+        }
+
+        function handleFastStringInput(rawVal) {
+            const cleaned = rawVal.toUpperCase().replace(/[^ABCD]/g, '').slice(0, 25);
+            const st = appState.students[appState.currentIndex];
+
+            for (let i = 0; i < 25; i++) {
+                if (i < cleaned.length) {
+                    st.r1[i] = [cleaned[i]];
+                } else {
+                    st.r1[i] = [];
+                }
+            }
+
+            saveState();
+            renderRomawi1();
+            // Kembalikan fokus & posisi kursor ke kotak input cepat
+            const inputEl = document.getElementById('r1-fast-string');
+            inputEl.value = cleaned;
+            inputEl.focus();
+            updateLiveScoreSummary();
+            renderRecapTableAndTopScore();
+        }
+
+        function setR2Status(qIndex, isCorrect) {
+            const st = appState.students[appState.currentIndex];
+            st.r2[qIndex] = (st.r2[qIndex] === isCorrect) ? null : isCorrect;
+            saveState();
+            renderRomawi2();
+            updateLiveScoreSummary();
+            renderRecapTableAndTopScore();
+        }
+
+        function setR3Status(qIndex, isCorrect) {
+            const st = appState.students[appState.currentIndex];
+            st.r3[qIndex] = (st.r3[qIndex] === isCorrect) ? null : isCorrect;
+            saveState();
+            renderRomawi3();
+            updateLiveScoreSummary();
+            renderRecapTableAndTopScore();
+        }
+
+        // =========================================================================
+        // NAVIGASI ANTAR MURID & SIMPAN
+        // =========================================================================
+        function selectStudentByIndex(idx) {
+            if (idx < 0 || idx >= appState.students.length) return;
+            appState.currentIndex = idx;
+            saveState();
+            renderAll();
+        }
+
+        function navigateStudent(delta) {
+            const nextIdx = appState.currentIndex + delta;
+            if (nextIdx >= 0 && nextIdx < appState.students.length) {
+                selectStudentByIndex(nextIdx);
+            }
+        }
+
+        function saveAndNextStudent() {
+            const st = appState.students[appState.currentIndex];
+            // Tandai soal Romawi II & III yang belum diklik sebagai salah (false) agar rapi saat disimpan
+            st.r2 = st.r2.map(v => v === null ? false : v);
+            st.r3 = st.r3.map(v => v === null ? false : v);
+            st.graded = true;
+
+            saveState();
+
+            if (appState.currentIndex < appState.students.length - 1) {
+                const savedName = st.name;
+                appState.currentIndex++;
+                saveState();
+                renderAll();
+                showToast(`Nilai ${savedName} tersimpan! Lanjut ke ${appState.students[appState.currentIndex].name}.`);
+                document.getElementById('correction-workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                renderAll();
+                showToast(`Nilai ${st.name} tersimpan! Semua 22 murid selesai dikoreksi.`);
+                document.getElementById('recap-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function resetCurrentStudentSheet() {
+            const st = appState.students[appState.currentIndex];
+            openConfirmModal(
+                `Reset Lembar ${st.name}?`,
+                `Semua jawaban Romawi I, II, dan III untuk ${st.name} akan dikosongkan kembali.`,
+                () => {
+                    appState.students[appState.currentIndex] = createDefaultStudent(st.name, appState.currentIndex);
+                    saveState();
+                    renderAll();
+                    showToast(`Lembar koreksi ${st.name} telah dikosongkan.`);
+                }
+            );
+        }
+
+        // =========================================================================
+        // TABEL REKAP SELURUH 22 MURID & PERINGKAT TERTINGGI
+        // =========================================================================
+        function renderRecapTableAndTopScore() {
+            const evaluatedList = appState.students.map(st => ({
+                ...st,
+                eval: evaluateStudent(st)
+            }));
+
+            // Hitung peringkat berdasarkan nilai akhir (hanya yang sudah dinilai atau memiliki skor > 0)
+            const gradedOnly = evaluatedList.filter(item => item.graded || item.eval.totalCorrect > 0);
+            const sortedScores = [...gradedOnly]
+                .map(item => item.eval.finalGrade)
+                .sort((a, b) => b - a);
+
+            evaluatedList.forEach(item => {
+                if (item.graded || item.eval.totalCorrect > 0) {
+                    item.rank = sortedScores.indexOf(item.eval.finalGrade) + 1;
+                } else {
+                    item.rank = null;
+                }
+            });
+
+            // Banner Peraih Skor/Nilai Tertinggi
+            const topNamesEl = document.getElementById('top-scorer-names');
+            const topDetailEl = document.getElementById('top-scorer-detail');
+
+            if (gradedOnly.length === 0) {
+                topNamesEl.textContent = 'Belum ada murid yang dikoreksi';
+                topDetailEl.textContent = 'Mulai koreksi lembar jawaban murid pada form di atas untuk melihat peraih nilai tertinggi.';
+            } else {
+                const maxGrade = sortedScores[0];
+                const topStudents = gradedOnly.filter(item => item.eval.finalGrade === maxGrade);
+                const namesStr = topStudents.map(s => `${s.name} (Nilai: ${s.eval.finalGrade} | Skor: ${s.eval.rawScore}/${s.eval.maxScore})`).join(' • ');
+                topNamesEl.textContent = namesStr;
+                topDetailEl.textContent = `Peringkat 1 Kelas III dengan ${topStudents[0].eval.totalCorrect} jawaban benar dari 40 soal.`;
+            }
+
+            // Statistik Kelas
+            const gradedCount = appState.students.filter(s => s.graded).length;
+            const passedCount = gradedOnly.filter(item => item.eval.passed).length;
+            const avgGrade = gradedOnly.length > 0
+                ? (gradedOnly.reduce((acc, cur) => acc + cur.eval.finalGrade, 0) / gradedOnly.length).toFixed(1)
+                : '0.0';
+
+            document.getElementById('stat-graded-count').textContent = `${gradedCount} / 22`;
+            document.getElementById('stat-class-avg').textContent = avgGrade;
+            document.getElementById('stat-passed-count').textContent = passedCount;
+
+            // Pengurutan baris tabel
+            const displayList = [...evaluatedList];
+            if (appState.tableSort === 'rank') {
+                displayList.sort((a, b) => {
+                    const rankA = a.rank !== null ? a.rank : 999;
+                    const rankB = b.rank !== null ? b.rank : 999;
+                    if (rankA !== rankB) return rankA - rankB;
+                    return a.id - b.id;
+                });
+            }
+
+            const tbody = document.getElementById('recap-table-body');
+            tbody.innerHTML = displayList.map((item, idx) => {
+                const ev = item.eval;
+                const isTopRank = item.rank === 1 && gradedOnly.length > 0;
+                const isCurrent = (item.id - 1) === appState.currentIndex;
+
+                let rowBg = 'hover:bg-slate-50';
+                if (isTopRank) rowBg = 'bg-amber-50/70 hover:bg-amber-100/60';
+                else if (isCurrent) rowBg = 'bg-blue-50/50 hover:bg-blue-50';
+
+                const rankBadge = item.rank === 1
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-xs badge-print">🏆 #1</span>`
+                    : item.rank !== null
+                        ? `<span class="font-bold text-slate-700 text-xs">#${item.rank}</span>`
+                        : `<span class="text-slate-400 text-xs">-</span>`;
+
+                let statusBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500 badge-print">Belum</span>`;
+                if (item.graded || ev.totalCorrect > 0) {
+                    statusBadge = ev.passed
+                        ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 badge-print">Tuntas</span>`
+                        : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800 badge-print">Remedial</span>`;
+                }
+
+                return `
+                    <tr class="transition ${rowBg}">
+                        <td class="py-3 px-3 text-center font-bold text-slate-600">${item.id}</td>
+                        <td class="py-3 px-4 font-bold text-slate-900">
+                            <div class="flex items-center gap-2">
+                                <span>${item.name}</span>
+                                ${isCurrent ? '<span class="no-print text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-blue-100 text-blue-800">Aktif</span>' : ''}
+                            </div>
+                        </td>
+                        <td class="py-3 px-2.5 text-center text-xs font-semibold text-slate-700">${ev.r1Correct} / 25</td>
+                        <td class="py-3 px-2.5 text-center text-xs font-semibold text-slate-700">${ev.r2Correct} / 10</td>
+                        <td class="py-3 px-2.5 text-center text-xs font-semibold text-slate-700">${ev.r3Correct} / 5</td>
+                        <td class="py-3 px-2.5 text-center font-extrabold text-emerald-700">${ev.totalCorrect}</td>
+                        <td class="py-3 px-2.5 text-center font-bold text-rose-600">${ev.totalWrong}</td>
+                        <td class="py-3 px-2.5 text-center font-bold text-slate-800">${ev.rawScore}/${ev.maxScore}</td>
+                        <td class="py-3 px-3 text-center font-black text-base ${isTopRank ? 'text-amber-700' : 'text-blue-950'}">${ev.finalGrade}</td>
+                        <td class="py-3 px-2.5 text-center">${rankBadge}</td>
+                        <td class="py-3 px-3 text-center">${statusBadge}</td>
+                        <td class="py-3 px-3 text-center no-print">
+                            <button type="button" onclick="editStudentFromTable(${item.id - 1})"
+                                class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-xs transition cursor-pointer">
+                                Koreksi
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function editStudentFromTable(idx) {
+            selectStudentByIndex(idx);
+            document.getElementById('correction-workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function setTableSort(mode) {
+            appState.tableSort = mode;
+            const btnAbsen = document.getElementById('sort-absen-btn');
+            const btnRank = document.getElementById('sort-rank-btn');
+
+            if (mode === 'absen') {
+                btnAbsen.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-blue-900 shadow-sm cursor-pointer';
+                btnRank.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900 cursor-pointer';
+            } else {
+                btnRank.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-blue-900 shadow-sm cursor-pointer';
+                btnAbsen.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900 cursor-pointer';
+            }
+            renderRecapTableAndTopScore();
+        }
+
+        // =========================================================================
+        // PENGATURAN, EKSPOR CSV, MODAL & TOAST
+        // =========================================================================
+        function changeScoringMode(mode) {
+            appState.scoringMode = mode;
+            saveState();
+            renderAll();
+            showToast('Sistem penskoran diperbarui.');
+        }
+
+        function changeKkm(val) {
+            const num = Math.min(100, Math.max(1, parseInt(val, 10) || 75));
+            appState.kkm = num;
+            document.getElementById('kkm-input').value = num;
+            saveState();
+            renderAll();
+            showToast(`KKM diatur ke ${num}.`);
+        }
+
+        function exportToCSV() {
+            const sep = ';';
+            const headers = [
+                'No Absen',
+                'Nama Murid',
+                'Romawi I Benar (25)',
+                'Romawi II Benar (10)',
+                'Romawi III Benar (5)',
+                'Total Benar (40)',
+                'Total Salah',
+                'Skor Perolehan',
+                'Skor Maksimal',
+                'Nilai Akhir',
+                'Status KKM'
+            ];
+
+            const rows = appState.students.map(st => {
+                const ev = evaluateStudent(st);
+                const statusText = (st.graded || ev.totalCorrect > 0)
+                    ? (ev.passed ? 'Tuntas' : 'Remedial')
+                    : 'Belum Dinilai';
+
+                return [
+                    st.id,
+                    `"${st.name}"`,
+                    ev.r1Correct,
+                    ev.r2Correct,
+                    ev.r3Correct,
+                    ev.totalCorrect,
+                    ev.totalWrong,
+                    ev.rawScore,
+                    ev.maxScore,
+                    ev.finalGrade,
+                    statusText
+                ].join(sep);
+            });
+
+            const csvContent = '\uFEFF' + [
+                'REKAP NILAI SAS PENDIDIKAN PANCASILA - KELAS III',
+                'SD NEGERI BINTORO 03 JEMBER - TAHUN PELAJARAN 2026/2027',
+                '',
+                headers.join(sep),
+                ...rows
+            ].join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'Rekap_Nilai_SAS_Pendidikan_Pancasila_Kelas_3_SD_Negeri_Bintoro_03_Jember.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast('File Excel (.csv) berhasil diunduh!');
+        }
+
+        function confirmResetAll() {
+            openConfirmModal(
+                'Reset Semua Data Nilai?',
+                'Seluruh hasil koreksi dari ke-22 murid akan dihapus dan dikembalikan ke kondisi awal. Tindakan ini tidak dapat dibatalkan.',
+                () => {
+                    appState.students = STUDENT_NAMES.map((name, idx) => createDefaultStudent(name, idx));
+                    appState.currentIndex = 0;
+                    saveState();
+                    renderAll();
+                    showToast('Semua data koreksi berhasil direset.');
+                }
+            );
+        }
+
+        let confirmCallback = null;
+        function openConfirmModal(title, desc, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-desc').textContent = desc;
+            confirmCallback = onConfirm;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            confirmCallback = null;
+        }
+
+        document.getElementById('confirm-cancel').addEventListener('click', closeConfirmModal);
+        document.getElementById('confirm-ok').addEventListener('click', () => {
+            if (typeof confirmCallback === 'function') confirmCallback();
+            closeConfirmModal();
+        });
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3200);
+        }
+
+        function renderAll() {
+            document.getElementById('scoring-mode-select').value = appState.scoringMode;
+            document.getElementById('kkm-input').value = appState.kkm;
+            renderStudentSelector();
+            renderHeaderNavigation();
+            renderRomawi1();
+            renderRomawi2();
+            renderRomawi3();
+            updateLiveScoreSummary();
+            renderRecapTableAndTopScore();
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        window.onload = function () {
+            loadState();
+            renderAll();
+        };
+    </script>
+</body>
+</html>
